@@ -1,0 +1,22 @@
+{
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.5",
+    "serialNumber": "urn:uuid:b7af938f-73e0-428d-9aab-5fa2ae33527a",
+    "version": 1,
+    "metadata": {
+        "tools": [
+            {
+                "vendor": "cboxdk",
+                "name": "siem-sbom",
+                "version": "1.0.0"
+            }
+        ],
+        "component": {
+            "type": "library",
+            "bom-ref": "cboxdk/siem",
+            "name": "cboxdk/siem",
+            "purl": "pkg:composer/cboxdk/siem"
+        }
+    },
+    "components": []
+}

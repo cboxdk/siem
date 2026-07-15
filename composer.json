@@ -1,0 +1,41 @@
+{
+    "name": "cboxdk/siem",
+    "description": "Zero-dependency SIEM log-streaming core for PHP: a normalized security-event value object and the formatters (Splunk HEC, Elastic ECS, ArcSight/syslog CEF, generic JSON) that turn it into what real SIEMs ingest. Framework-agnostic; the delivery/egress layer lives in the Laravel wrapper.",
+    "keywords": [
+        "php", "siem", "cef", "ecs", "splunk-hec", "log-streaming",
+        "security-events", "arcsight", "elastic", "syslog", "structured-logging",
+        "audit", "ndjson", "observability"
+    ],
+    "homepage": "https://github.com/cboxdk/siem",
+    "license": "MIT",
+    "authors": [
+        { "name": "Sylvester Damgaard", "email": "sn@cbox.dk", "role": "Developer" }
+    ],
+    "require": {
+        "php": "^8.4",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.18",
+        "pestphp/pest": "^3.5 || ^4.0",
+        "phpstan/phpstan": "^2.0"
+    },
+    "autoload": {
+        "psr-4": { "Cbox\\Siem\\": "src" }
+    },
+    "autoload-dev": {
+        "psr-4": { "Cbox\\Siem\\Tests\\": "tests" }
+    },
+    "scripts": {
+        "lint": "pint --test",
+        "analyse": "phpstan analyse --no-progress --memory-limit=1G",
+        "test": "pest",
+        "license-check": "@php bin/check-licenses.php --dev",
+        "sbom": "@php bin/generate-sbom.php",
+        "qa": ["@lint", "@analyse", "@test", "@license-check", "@composer audit"]
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": { "pestphp/pest-plugin": true }
+    }
+}
